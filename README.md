@@ -2,22 +2,18 @@
 
 A WIP community standard for recognizing people who know what they're doing, based on evidence that people can check. AI lowers the bar-to-entry, and it's up to communities to keep theirs low without letting AI-generated content push members out and steal all of the spotlight.
 
-**Status:** draft 0.3. It has not been tested by a community yet.
+Read it here: **https://strong-ery.github.io/dcs/**
 
-## Read it
+This is a proof of concept. No community has tried it yet.
 
-The full standard is at **https://strong-ery.github.io/dcs/**. You can also open [`index.html`](index.html) in a browser.
+## Templates
 
-## Use it
+- [Field profile](templates/field-profile.md): what your community fills in before using this
+- [Review request](templates/review-request.md): for anyone asking for a full review
+- [Review](templates/review.md): for reviewers
 
-Most decisions only need a quick call from a reviewer. The full review is there for anyone who disputes one.
-
-1. Copy [`templates/field-profile.md`](templates/field-profile.md) and fill it in for your community.
-2. Anyone asking for a full review fills in [`templates/review-request.md`](templates/review-request.md).
-3. Reviewers fill in [`templates/review.md`](templates/review.md).
-
-To suggest a change, see [CONTRIBUTING.md](CONTRIBUTING.md). For how AI was used to write this, see [DISCLOSURE.md](DISCLOSURE.md).
+Want to change something? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[CC0](LICENSE). Use it, change it, and share it however you want. You don't have to credit anyone.
+[CC0](LICENSE). You can use it, change it, and share it without crediting anyone.

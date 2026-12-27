@@ -7,7 +7,7 @@
 <meta name="description" content="A community standard for recognizing people who know what they are doing, based on evidence others can check.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
 <style>
 :root {
   color-scheme: light;
@@ -34,6 +34,72 @@ a:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; border-ra
 h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
 h1 { margin: 0 0 28px; font-size: clamp(2.25rem, 7vw, 5rem); line-height: 1.04; }
 .hero p { max-width: 58ch; margin: 0; color: var(--soft); font-size: 1.25rem; line-height: 1.55; }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+/* He walks up, inspects the headline through his monocle, and jumps when he approves. */
+.critter { flex: none; width: clamp(200px, 26vw, 310px); margin-right: 2%; overflow: visible; fill: var(--clay); }
+.critter g { transform-box: fill-box; transform-origin: 50% 100%; }
+.critter [class^="c-"]:not(.c-lens, .c-shade) { animation-duration: 7s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+.c-ink { fill: var(--ink); }
+.c-lens { fill: #fffdf7; }
+.c-shade { fill: #c4623f; }
+.c-shadow, .c-dust { fill: var(--line); }
+.c-check { fill: #5f8a4e; opacity: 0; animation-name: c-check; }
+.c-ask { opacity: 0; animation-name: c-ask; }
+.c-dust { opacity: 0; }
+.c-dust-l { animation-name: c-dust-l; }
+.c-dust-r { animation-name: c-dust-r; }
+.c-glint { fill: #f0b49c; opacity: 0; animation-name: c-glint; }
+.c-shadow { animation-name: c-shadow; }
+.c-walk { animation-name: c-walk; }
+.c-jump { animation-name: c-jump; }
+.c-legs-a { animation-name: c-legs-a; }
+.c-legs-b { animation-name: c-legs-b; }
+.c-lean { animation-name: c-lean; }
+.c-arm-l { animation-name: c-arm-l; }
+.c-arm-r { animation-name: c-arm-r; }
+.critter .c-monocle { transform-origin: 4px 4.5px; animation-name: c-monocle; }
+.c-look { animation-name: c-look; }
+.critter .c-eyes { transform-origin: center; animation: c-blink 7s infinite; }
+@keyframes c-walk { 0%, 12% { transform: none; } 20%, 72% { transform: translateX(-4px); } 90%, 100% { transform: none; } }
+@keyframes c-legs-a { 0%, 12%, 16%, 20%, 81%, 85.5%, 90%, 100% { transform: none; } 14%, 18%, 83%, 88% { transform: translateY(-1.5px); } }
+@keyframes c-legs-b { 0%, 12%, 14%, 18%, 81%, 83%, 88%, 100% { transform: none; } 12.5%, 16%, 20%, 81.5%, 85.5% { transform: translateY(-1.5px); } 21% { transform: none; } }
+@keyframes c-lean {
+  0%, 20% { transform: none; } 4%, 95% { transform: scaleY(1.025); } 9%, 100% { transform: none; }
+  25%, 44% { transform: rotate(-7deg); } 34% { transform: rotate(-9deg) translateY(.5px); }
+  50%, 90% { transform: none; }
+}
+@keyframes c-look {
+  0%, 9% { transform: none; } 12%, 22% { transform: translateX(-1px); }
+  26%, 30% { transform: translate(-1px, -1px); } 33%, 37% { transform: translate(-1px, 0); } 40%, 44% { transform: translate(-1px, 1px); }
+  49%, 78% { transform: none; } 82%, 88% { transform: translateX(1px); } 92%, 100% { transform: none; }
+}
+@keyframes c-blink { 0%, 5%, 7%, 46%, 48%, 92%, 94%, 100% { transform: none; } 6%, 47%, 93% { transform: scaleY(.1); } }
+@keyframes c-arm-l { 0%, 53%, 100% { transform: none; } 61%, 65% { transform: translateY(-5px); } 71% { transform: translateY(1px); } 75% { transform: none; } }
+@keyframes c-arm-r { 0%, 21%, 100% { transform: none; } 26%, 28.5%, 31%, 43% { transform: translate(-1px, -2px); } 27.2%, 29.8% { transform: translate(-1px, -3px); } 48%, 53% { transform: none; } 61%, 65% { transform: translateY(-5px); } 71% { transform: translateY(1px); } 75% { transform: none; } }
+/* Undoes the body's squash so the monocle stays round. */
+@keyframes c-monocle {
+  0%, 25%, 31%, 50% { transform: none; } 27.2%, 29.8% { transform: translateY(-1px); }
+  55% { transform: scale(.893, 1.25); animation-timing-function: cubic-bezier(.15, .7, .35, 1); }
+  63% { transform: scale(1.053, .943); }
+  69.5% { transform: translateY(-1px) rotate(4deg) scale(1.042, .952); animation-timing-function: ease-out; }
+  71% { transform: translateY(.5px) scale(.893, 1.22); }
+  74.5% { transform: translateY(-.5px) scale(1.042, .952); }
+  77.5% { transform: scale(.971, 1.031); }
+  80%, 100% { transform: none; }
+}
+@keyframes c-glint { 0%, 37% { opacity: 0; transform: translateX(-1px); } 39%, 42% { opacity: 1; } 44%, 100% { opacity: 0; transform: translateX(1px); } }
+@keyframes c-ask { 0%, 20% { opacity: 0; transform: translateY(3px) scale(.4); } 23% { opacity: 1; transform: translateY(-1px) scale(1.12); } 25%, 47% { opacity: 1; transform: none; } 36% { transform: translateY(-1px); } 50%, 100% { opacity: 0; transform: translateY(3px) scale(.4); } }
+@keyframes c-jump {
+  0%, 50% { transform: none; }
+  55% { transform: scale(1.12, .8); animation-timing-function: cubic-bezier(.15, .7, .35, 1); }
+  63% { transform: translateY(-10px) scale(.95, 1.06); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  69.5% { transform: scale(.96, 1.05); animation-timing-function: ease-out; }
+  71% { transform: scale(1.12, .82); } 74.5% { transform: translateY(-1.5px) scale(.96, 1.05); } 77.5% { transform: scale(1.03, .97); } 80%, 100% { transform: none; }
+}
+@keyframes c-shadow { 0%, 12% { transform: none; } 20%, 55% { transform: translateX(-4px); } 63% { transform: translateX(-4px) scaleX(.5); } 70%, 72% { transform: translateX(-4px); } 90%, 100% { transform: none; } }
+@keyframes c-check { 0%, 56% { opacity: 0; transform: scale(.2); } 61% { opacity: 1; transform: scale(1.25); } 64%, 84% { opacity: 1; transform: none; } 88%, 100% { opacity: 0; transform: translateY(-3px); } }
+@keyframes c-dust-l { 0%, 69.5% { opacity: 0; transform: translateX(0); } 71% { opacity: 1; transform: translateX(-3px); } 78%, 100% { opacity: 0; transform: translate(-8px, -2px); } }
+@keyframes c-dust-r { 0%, 69.5% { opacity: 0; transform: translateX(-4px); } 71% { opacity: 1; transform: translateX(-2px); } 78%, 100% { opacity: 0; transform: translate(3px, -2px); } }
 .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 80px; padding: 64px 0 96px; border-top: 1px solid var(--line); }
 nav ol { position: sticky; top: 32px; margin: 0; padding: 0; list-style: none; font-size: .9375rem; }
 nav a { display: block; padding: 6px 0; color: var(--soft); text-decoration: none; }
@@ -68,20 +134,49 @@ button:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; bord
 #authors-key span { padding: 3px 8px; border-radius: 4px; }
 #authors-key button { padding: 4px 8px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 @media (max-width: 820px) {
-  .hero { padding: 48px 0 56px; }
+  .hero { flex-direction: column-reverse; align-items: flex-start; gap: 16px; padding: 48px 0 56px; }
+  .critter { width: 140px; margin: 0; }
   .layout { grid-template-columns: 1fr; gap: 48px; padding-top: 32px; }
   nav ol { position: static; columns: 2; }
   .claim { padding: 24px; font-size: 1.25rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .critter g[class] { animation: none !important; } }
 </style>
 </head>
 <body>
 <header class="wrap">
   <div class="top"><strong>Demonstrated Competency Standard</strong><span>Draft 0.3</span></div>
   <div class="hero">
+    <div class="hero-text">
     <h1><span class="by-person">Can you</span> show<br>that you know<br>what you're doing<span class="by-person">?</span></h1>
     <p>A <span class="by-person">WIP</span> community standard for recognizing people who know what they're doing, based on evidence that people can check. <span class="by-person">AI lowers the bar-to-entry, and it's up to communities to keep theirs low</span> without letting <span class="by-person">AI-generated content push members out and steal all of the spotlight</span>.</p>
+    </div>
+    <svg class="critter" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <g class="c-shadow"><rect x="8" y="30" width="16" height="1"/></g>
+      <g class="c-dust c-dust-l"><rect x="5" y="28" width="2" height="2"/><rect x="3" y="27" width="1" height="1"/></g>
+      <g class="c-dust c-dust-r"><rect x="25" y="28" width="2" height="2"/><rect x="28" y="27" width="1" height="1"/></g>
+      <g class="c-walk">
+        <g class="c-jump">
+          <g class="c-legs-a"><rect x="9" y="25" width="2" height="5"/><rect x="18" y="25" width="2" height="5"/></g>
+          <g class="c-legs-b"><rect x="12" y="25" width="2" height="5"/><rect x="21" y="25" width="2" height="5"/></g>
+          <g class="c-lean">
+            <g class="c-arm-l"><rect x="4" y="18" width="4" height="4"/></g>
+            <g class="c-arm-r"><rect x="24" y="18" width="4" height="4"/></g>
+            <rect x="7" y="13" width="18" height="13"/>
+            <g class="c-shade"><rect x="7" y="25" width="18" height="1"/></g>
+            <g class="c-monocle">
+              <g class="c-lens"><rect x="18" y="15" width="4" height="7"/><rect x="17" y="16" width="6" height="5"/></g>
+              <g class="c-glint"><rect x="18" y="19" width="1" height="1"/><rect x="19" y="18" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/></g>
+              <g class="c-ink"><rect x="18" y="14" width="4" height="1"/><rect x="18" y="22" width="4" height="1"/><rect x="16" y="16" width="1" height="5"/><rect x="23" y="16" width="1" height="5"/><rect x="17" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/></g>
+              <g class="c-lens"><rect x="23" y="22" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/></g>
+            </g>
+            <g class="c-look"><g class="c-eyes c-ink"><rect x="10" y="17" width="2" height="3"/><rect x="19" y="17" width="2" height="3"/></g></g>
+          </g>
+          <g class="c-ask c-ink"><rect x="14" y="3" width="4" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="2"/><rect x="16" y="6" width="2" height="1"/><rect x="15" y="7" width="2" height="1"/><rect x="15" y="9" width="2" height="1"/></g>
+          <g class="c-check"><rect x="11" y="6" width="2" height="2"/><rect x="12" y="7" width="2" height="2"/><rect x="13" y="8" width="2" height="2"/><rect x="14" y="7" width="2" height="2"/><rect x="15" y="6" width="2" height="2"/><rect x="16" y="5" width="2" height="2"/><rect x="17" y="4" width="2" height="2"/><rect x="18" y="3" width="2" height="2"/><rect x="19" y="2" width="2" height="2"/></g>
+        </g>
+      </g>
+    </svg>
   </div>
 </header>
 
@@ -155,7 +250,7 @@ button:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; bord
   <h2>Who it covers</h2>
   <p><span class="by-person">This is for people and teams. AI can be part of it, but there has to be a significant human contribution.</span></p>
   <p><span class="by-person">You can't really generalize what that means. It's just having your part in it. There's a difference between using tools to make your own work more efficient and using them to replace the work itself. Someone using AI to automate a repetitive task they've already figured out isn't the same as someone asking an LLM to produce an entire tool for something they have little to no understanding of.</span></p>
-  <p>The process is the same either way. What changes is the question reviewers are trying to answer.</p>
+  <p>Reviewers ask a slightly different question for each:</p>
   <table>
     <thead><tr><th scope="col">Who</th><th scope="col">The question to answer</th></tr></thead>
     <tbody>
@@ -169,7 +264,7 @@ button:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; bord
 
 <section id="evidence">
   <h2>Evidence</h2>
-  <p><span class="by-person">Some of the evidence is always going to be questionable, and reviewers can only work with what they're fed, and what they can find.</span> There's no way around that completely, but it's a lot harder to fake several different things and have them all line up.</p>
+  <p><span class="by-person">Some of the evidence is always going to be questionable, and reviewers can only work with what they're fed, and what they can find.</span> It's a lot harder to fake several things that all line up, so ask for more than one.</p>
   <table>
     <thead><tr><th scope="col">Evidence</th><th scope="col">What to keep in mind</th></tr></thead>
     <tbody>
@@ -191,7 +286,7 @@ button:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; bord
     <li><strong>Limits:</strong> they said what they didn't know and found a way to check.</li>
     <li><strong>Follow-through:</strong> they tested the work and dealt with what broke.</li>
   </ul>
-  <p>You should be able to find all four somewhere in what they sent, but don't expect every piece of evidence to show all of them.</p>
+  <p>Look for all four across everything they sent. One piece of evidence doesn't need to show them all.</p>
 </section>
 
 <section id="review">
@@ -204,7 +299,7 @@ button:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; bord
     <li><strong>Decide.</strong> <span class="by-person">The reviewers vote on the outcome. If it's a tie, ask for more evidence until one side wins, or grab a third opinion.</span> It's either <strong>Recognized</strong> or <strong>Not yet</strong>, <span class="by-person">with an explanation as to why.</span></li>
   </ol>
   <p><span class="by-person">Reviewers may request more evidence, or close a review. A closed review means that the person refused to give the required information, was found to be lying, or asked for it to be closed.</span></p>
-  <p>If the reviewer still can't tell after <span class="by-person">some</span> questions, it's a "Not yet," and they should say what would help. It isn't a permanent no, and people can come back whenever they have more to show. <span class="by-person">A response from the reviewer could be something like:</span></p>
+  <p>If the reviewer still can't tell after <span class="by-person">some</span> questions, it's a "Not yet," and they should say what would help. They can come back whenever they have more to show. <span class="by-person">A response from the reviewer could be something like:</span></p>
   <p class="claim"><span class="by-person">I think that you show a lot of promise, and I applaud your work. However, given the data you've shared and the capability you've demonstrated, we have decided that you do not yet fit the requirements for demonstrated competency in [area].</span></p>
 </section>
 
@@ -216,8 +311,8 @@ button:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; bord
   <p>For a full review, also say what the AI did, what you decided or had to correct, and how you tested it.</p>
   <p>If someone forgot to mention it, just ask them. If they lie about it, the review is over, <span class="by-person">and they can lose any recognition they already have.</span></p>
   <p><span class="by-person">If you used some AI, disclosed it, and still made significant contributions, you're fine and should still be eligible. Your community's own rules might still get you a no. Accepting that as the honest person is what separates the good from the bad,</span> and it should count in your favor if you ask for a review.</p>
-  <p>"It looks like AI" can be enough for a quick call, but it isn't enough to fail someone in a full review, and neither is a score from an AI detector. Those get it wrong too often, and at that point the person is owed a better reason.</p>
-  <p>It also goes the other way. We can't prove that someone <em>didn't</em> use AI, so a record should never say that they didn't.</p>
+  <p>"It looks like AI" can be enough for a quick call, but a full review needs a better reason than that. AI detector scores don't count either, because they get it wrong too often.</p>
+  <p>We also can't prove that someone <em>didn't</em> use AI, so records shouldn't say that.</p>
 </section>
 
 <section id="records">
@@ -243,7 +338,7 @@ button:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; bord
   <h3>Bending the rules</h3>
   <p><span class="by-person">Sometimes letting something slide keeps things in balance better than enforcing every rule would.</span> Maybe someone everybody knows lost their old files, and there's only one kind of evidence left.</p>
   <p><span class="by-person">An exception is fair when the review team agrees on it. It's important to have some diversity on that team, because then a review can be checked by more than one source, and this problem almost completely stops existing.</span> If you're the only reviewer, get someone from another community to agree with you first. Either way, the record says what was bent and why.</p>
-  <p>There are two things reviewers can't do: recognize someone using evidence they know is fake, or hide that they made an exception. Once either of those happens, people have no reason to trust any of the other records.</p>
+  <p>There are two things reviewers can't do: recognize someone using evidence they know is fake, or hide that they made an exception. If they do, nobody has a reason to trust the rest of the records.</p>
 </section>
 
 <section id="adapt">
@@ -256,7 +351,7 @@ button:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; bord
     <li>Which mistakes would a competent person catch?</li>
     <li>Where are records kept, and who looks after them?</li>
   </ol>
-  <p>Keep your profile separate from this page, so the next community doesn't have to dig through rules that were never meant for them.</p>
+  <p>Keep your profile separate from this page so it still works for everybody else.</p>
   <p><span class="by-person">If your community wants to change it a bunch, go ahead. You don't even have to reference this.</span> Just don't call it DCS if you've dropped the fundamentals.</p>
 </section>
 
